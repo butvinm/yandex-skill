@@ -15,7 +15,7 @@ type ycExecutor interface {
 type realYCExecutor struct{}
 
 func (realYCExecutor) runYC(ctx context.Context, path string) ([]byte, error) {
-	return exec.CommandContext(ctx, path, "iam", "create-token").Output()
+	return exec.CommandContext(ctx, path, "iam", "create-token", "--no-browser").Output()
 }
 
 var ycExec ycExecutor = realYCExecutor{}
